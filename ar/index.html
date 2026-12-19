@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar-EG" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار لغات الحب بالمصري</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#292236,transparent 65%),#181818;color:#faf7ff;font:18px/1.7 system-ui,sans-serif;min-height:100svh;display:grid;place-items:center;padding:32px 16px}
+main{width:min(100%,710px);min-width:0}main.results{width:min(100%,1160px)}
+header,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:22px;font-weight:650}header b{color:#cfafff;font-size:24px;vertical-align:middle;margin-inline-end:7px}
+small,footer,span{color:#bbb6c4;font-size:14px;font-weight:400}
+article{background:#212123;border:1px solid #39383d;padding:clamp(19px,4vw,36px);border-radius:22px;box-shadow:0 14px 55px #0002}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.25;letter-spacing:normal;line-height:1.55;margin:28px 0 10px}p{margin:0 0 23px;color:#ccc7d3}
+button{font:inherit;cursor:pointer;color:inherit;border:1px solid #45434c;background:#2b2a2f;border-radius:14px;padding:17px;transition:.15s}
+.choice{display:flex;align-items:center;text-align:right;width:100%;gap:15px;margin-top:12px;min-height:84px}
+i{font:600 14px system-ui;border-radius:50%;background:#39373f;flex:none;width:34px;height:34px;display:grid;place-items:center;color:#d5c4ff}
+button:enabled:hover,.selected{border-color:#aa92fc;background:#352f45}button:focus-visible{outline:3px solid #cbbaff;outline-offset:3px}
+footer{margin-top:24px}footer button{font-size:15px;padding:10px 17px}button:disabled{opacity:.4;cursor:default}
+.next{background:#c4adff;color:#231937;font-weight:650;border-color:transparent}.next:enabled:hover{background:#d7c6ff}
+.track{height:7px;background:#343338;border-radius:20px;margin-top:12px;overflow:hidden}.track div{background:#b49afc;height:100%;border-radius:inherit}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+h2{margin:4px 0;font-size:26px}.row{margin-top:18px}.row .track{height:14px;margin-top:6px}.grid p{margin:12px 0;color:#eee;font-size:16px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}body{font-size:16px}footer{flex-wrap:wrap}header small{font-size:12px}}
+header{flex-wrap:wrap}header small{margin-inline-start:auto}header a{font-size:14px;color:#d5c4ff;border:1px solid #625773;padding:5px 11px;border-radius:20px;text-decoration:none}
+@media(max-width:400px){header small{order:3;width:100%}}
+</style>
+<main aria-live="polite"></main>
+<script>
+const names=['كلمات التقدير','الوقت المميز','الهدايا','الأفعال والخدمة','اللمس الجسدي']
+const colors=['#9789ef','#32bc96','#f47745','#4e9ff0','#eb6592']
+const descriptions=[
+['الكلمة الحلوة بتفرق معاك، خصوصًا لما اللي بتحبه يلاحظ تعبك ويقولك هو مقدّر فيك إيه.','بتعبّر عن حبك بالكلام. بتشجّع اللي بتحبه وبتقوله بصراحة إيه اللي بيعجبك فيه.'],
+['بتحس بقرب اللي بتحبه لما يفضّيلك وقت ويسمعك من غير ما حاجة تشغله عنك.','بتحب تخصّص وقت للي بتحبه، سواء في خروجة سوا أو قعدة تحكوا فيها براحتكم.'],
+['الهدية اللي بتفرّحك هي اللي تقولك إن اللي بتحبه فاكر تفصيلة صغيرة تخصّك.','بتلاحظ إيه اللي بيفرّح اللي بتحبه وبتختارله هدية على ذوقه.'],
+['بتحس بالاهتمام لما حد يلاحظ إن وراك حاجات كتير ويشيل عنك حاجة منها.','بتبيّن حبك لما تاخد بالك من حاجة متعبة اللي بتحبه وتسهّلها عليه.'],
+['حضن أو مسكة إيد في وقتها بتحسّسك بالقرب والأمان.','بتحب تعبّر عن حنيّتك بحضن أو لمسة تطمّن اللي بتحبه، لما تكونوا إنتوا الاتنين مرتاحين لده.']]
+const situations=`لسه مخلّص أول أسبوع ليك في شغل جديد، وكان أسبوع صعب.|اللي بتحبه يقولك إيه اللي عجبه في تصرّفك في المواقف الصعبة.|تقضوا سهرة هادية تحكوا فيها من غير موبايلات.
+عندك دور برد ومش قادر تنزل من البيت.|توصلك مفاجأة فيها كل السناكس اللي بتحبها.|اللي بتحبه ينزل يجيبلك الدوا من الصيدلية.
+فاضل دقايق وتطلع على المسرح.|إيد تمسك إيدك وتضغط عليها بالراحة عشان تطمّنك.|تسمع «إنت اتدرّبت كتير، وهتعملها حلو أوي».
+النهارده ذكرى أول خروجة ليكم سوا.|ترجعوا لنفس المكان وتفتكروا تفاصيل اليوم ده.|تاخد هدية فيها صورتكم يومها في برواز.
+رجعت البيت بعد مشوار طويل بالعجلة.|اللي بتحبه ينضّفلك العجلة ويركنها مكانك.|تاخد مساج خفيف لكتافك.
+أخيرًا خلّصت لوحة كنت بترسمها من فترة.|اللي بتحبه يحكيلك أنهي تفاصيل لفتت نظره وليه.|يجيلك طقم فُرش الرسم اللي كان نفسك فيه.
+إنتوا في إجازة وبتتفرجوا على الغروب.|تقعدوا تحكوا عن أحلامكم للسنين الجاية.|اللي بتحبه ياخدك في حضنه وإنتوا بتتفرجوا.
+أول مرة تعزم أصحابك على العشا عندك.|اللي بتحبه يتولّى غسيل المواعين بعد العزومة.|تسمع «إنت خلّيت كل واحد يحس إنه في بيته».
+راجع من السفر واللي بتحبه مستنيك في المطار.|تلاقيه جايبلك بوكيه من الورد اللي بتحبه.|يستقبلك بحضن طويل.
+أخيرًا يوم سبت الصبح من غير أي التزامات.|تنزلوا تتمشوا سوا وتكتشفوا حتة جديدة.|اللي بتحبه يخلّص مشاوير الأسبوع عشان ترتاح.
+حصلت خناقة بينك وبين صاحب قريب منك.|اللي بتحبه يفضّيلك وقت ويسمعك لحد ما تفضفض.|يفكّرك بالمواقف اللي كنت فيها صاحب جدع.
+بتنقل لشقة جديدة ولسه الكراتين في كل حتة.|اللي بتحبه يركّبلك السرير عشان تعرف تنام بالليل.|يجيبلك زرعة صغيرة تحطها على شباكك الجديد.
+لابس حاجة جديدة ومش متأكد إنها لايقة عليك.|تسمع مجاملة صادقة عن شكلك باللبس الجديد.|اللي بتحبه يمسك إيدك وإنتوا خارجين.
+عيد ميلادك جه والميزانية على قدّها.|تفتح ألبوم معمول بالإيد فيه أحلى ذكرياتكم.|تقضوا العصر سوا في جنينة ومعاكم أكل من البيت.
+صحيت بعد ليلة نومها كان متقطّع.|تفضلوا في حضن بعض كام دقيقة كمان.|اللي بتحبه يجهّزلك الفطار وإنت بتريح شوية.
+بعد سنين من الإجراءات، أخدت جنسية البلد اللي عايش فيها.|تاخد تذكار محفور عليه تاريخ النهارده.|تسمع «أنا فخور بيك وبإنك فضلت مكمل للآخر».
+إنتوا في فرح ومتعرفش حد تقريبًا.|ترقصوا سلو وإنتوا في حضن بعض.|تطلعوا شوية من الزحمة وتقعدوا ترغوا لوحدكم.
+بتذاكر لامتحان مهم وقرب معاده.|تسمع «أنا شايف قد إيه مستواك اتحسّن، إنت قدّها».|اللي بتحبه يرتّبلك الورق والملازم عشان تراجع بسهولة.
+وحشك البيت اللي اتربّيت فيه.|تاخد حضن وإنت بتتفرّج على صور زمان.|توصلك علبة فيها الحلويات اللي كنت بتحبها وإنت صغير.
+بدأت تزرع خضار في البلكونة.|اللي بتحبه يركّبلك دعامات تسند الزرع وهو بيكبر.|تقضوا ساعة سوا تخطّطوا هتزرعوا إيه بعد كده.
+اللي بتحبه اتفق مع أول عميل كبير في شغله.|أقوله إيه اللي ميّزه وخلّى العميل يختاره.|أفضّي الليلة ونخرج نتعشّى سوا ونحتفل.
+اللابتوب بتاعه عطّل في أسبوع كله شغل.|أفاجئه بهارد خارجي يحتفظ عليه بنسخة من شغله.|أحجزله معاد عند حد يصلّح اللابتوب.
+إنتوا مستنيين دوركم عند دكتور السنان وهو متوتر.|أمدّله إيدي يمسكها لو حابب.|أقوله «عارف إنك خايف، وشجاعتك إنك جيت تستاهل التقدير».
+عايز تفاجئه يوم التلات من غير أي مناسبة.|أرتّب سهرة نلعب فيها سوا إحنا الاتنين بس.|أجيبله بازل عليها رسمة للرسّام المفضّل عنده.
+رجع متأخر من الشغل بعد يوم كامل واقف على رجليه.|أحضّرله غدا بكرة ياخده معاه الشغل.|أعرض عليه أعمله مساج لرجليه.
+بقاله فترة بيتعلّم يعزف أغنية على الجيتار.|أقوله إزاي بقى بينقل بين النغمات بسلاسة.|أجيبله ريشة جيتار عليها اسمه.
+النور قطع وإنتوا في البيت والدنيا بتمطر برّه.|نقعد نحكي لبعض حكايات على ضوء الشمع.|نتغطّى ببطانية واحدة ونقعد في حضن بعض.
+أهله جايين يقعدوا عنده كام يوم.|أجهّز أوضة الضيوف عشان أخفّف عنه.|أقوله «بحب فيك قد إيه بتهتم بأهلك».
+اتقابلتوا في بريك الغدا وسط يوم زحمة.|أجيبله حاجة حلوة من المخبز اللي بيحبه.|أستقبله ببوسة على خدّه.
+بيتمرّن عشان يجري أول سباق ٥ كيلو ليه.|أنزل أجري معاه على سرعته.|أجهّزله مسار آمن وأحدّدله أماكن يقدر يشرب فيها ميّه.
+بيفكّر يغيّر مجال شغله.|أفضّي له فترة بعد الضهر ونفكّر سوا في الاختيارات.|أفكّره بالمهارات اللي عنده وهتنفعه في المجال الجديد.
+لسه متبنّي كلب من ملجأ.|أنزل أفسّح الكلب بدري عشان هو ينام شوية كمان.|أفاجئه برسمة مخصوص للكلب بتاعه.
+اعتذرلك بعد سوء تفاهم بينكم.|أقوله «فرقت معايا أوي إنك اتكلمت معايا بصراحة».|أفتحله دراعي لحضن وإحنا بنتصالح.
+رجعتوا من رحلة حلوة بالعربية وعايز تحتفل بنهايتها.|أدّيله تذكار من أكتر مكان عجبه في الرحلة.|نقضي سهرة نتفرّج على الصور ونفتكر اللي حصل سوا.
+رجع من برّه وإيده ساقعة بعد ما كان بيشيل التلج من قدام البيت.|أدفّي إيديه بين إيديا.|أكمّل مكانه تنظيف المدخل عشان يرتاح.
+خلّص كتابة أول قصة قصيرة ليه.|أطبعله القصة وأجلّدهاله بغلاف معمول مخصوص.|أقوله أنهي جزء فضِل في بالي وليه.
+أخيرًا اتقابلتوا بعد أسبوع مواعيد شغلكم فيه كانت عكس بعض.|آخده في حضني شوية من غير كلام.|ننزل نتمشّى ونحكي لبعض أخبار الأسبوع.
+نظّم يوم لجمع تبرعات لأهل المنطقة.|أشكره وأقوله مجهوده فرّق إزاي مع الناس.|أفضل بعد ما اليوم يخلص وأساعد في لمّ الترابيزات وتنضيف القاعة.
+النهارده ذكرى وفاة حد غالي عليه، واليوم تقيل عليه.|أقعد جنبه وأطبطب على ضهره لو ده يريّحه.|أدّيله تذكار صغير يفكّره بالشخص اللي وحشه.
+نفسه يتعلّم يطبخ أكلات من بلد تانية.|أدوّرله على المكوّنات اللي صعب يلاقيها وأجيبهاله.|نقضي يوم الإجازة بنجرّب أول وصفة سوا.`.split('\n').map(s=>s.split('|'))
+const pairs=['01','23','40','12','34','02','14','30','24','13']
+function language(q,a){return +pairs[q%10][Math.floor(q/10)%2?1-a:a]}
+let q=0,answers=[]
+const key='loveLanguagesSwitchV1'
+function saveProgress(e){
+ if(e.ctrlKey||e.metaKey||e.shiftKey)return
+ try{sessionStorage.setItem(key,JSON.stringify({q,answers}))}catch{}
+}
+try{
+ const state=JSON.parse(sessionStorage.getItem(key))
+ sessionStorage.removeItem(key)
+ if(state && Number.isInteger(state.q)&&state.q>=0&&state.q<=40&&Array.isArray(state.answers)&&state.answers.length>=state.q&&state.answers.length<=40&&state.answers.every(x=>x===0||x===1)){
+ q=state.q;answers=state.answers
+ }
+}catch{}
+const main=document.querySelector('main')
+function card(part){
+ let scores=names.map(()=>0)
+ for(let j=20*part;j<20*part+20;j++)scores[language(j,answers[j])]++
+ const order=names.map((_,i)=>i).sort((a,b)=>scores[b]-scores[a])
+ const top=order.filter(i=>scores[i]===scores[order[0]])
+ return `<article><span>بتحب ${part?'تعبّر عن حبك إزاي؟':'تستقبل الحب إزاي؟'}</span>
+ ${top.map(i=>`<h2 style="color:${colors[i]}">${names[i]}</h2>`).join('')}
+ ${top.length>1?'<small>بنفس الدرجة في المركز الأول</small>':''}
+ <p>${top.length===5?'اختياراتك اتوزّعت بالتساوي على لغات الحب الخمسة.':top.map(i=>descriptions[i][part]).join(' ')}</p>
+ ${order.map(i=>`<div class="row"><div class="line">${names[i]}<span>${scores[i]} من 8</span></div><div class="track"><div style="width:${scores[i]*12.5}%;background:${colors[i]}"></div></div></div>`).join('')}</article>`
+}
+function render(){
+ const done=q===40, giving=q>=20
+ main.className=done?'results':''
+ main.innerHTML=`<header><div><b>♥</b> لغات الحب</div><small>${done?'نتيجتك':`سؤال ${q+1} من 40`}</small><a href="../" lang="en" onclick="saveProgress(event)">English</a></header>`+
+ (done?`<div class="grid">${card(0)}${card(1)}</div><footer><button onclick="back()">→ راجع إجاباتك</button><button class="next" onclick="q=0;answers=[];render()">ابدأ من جديد</button></footer>`:
+ `<article><div class="line"><strong>${giving?'بتحب تدي إيه؟':'بتحب تستقبل إيه؟'}</strong><span>الجزء ${giving?2:1} من 2</span></div>
+ <div class="track"><div style="width:${(q+1)*2.5}%"></div></div>
+ <h1>${situations[q][0]}</h1><p>${giving?'أنهي اختيار أقرب لطريقتك في التعبير عن حبك؟':'أنهي حاجة هتحسّسك بالحب أكتر؟'}</p>
+ ${[0,1].map(a=>`<button aria-pressed="${answers[q]===a}" class="choice ${answers[q]===a?'selected':''}" onclick="choose(${a})"><i>${a?'ب':'أ'}</i>${situations[q][a+1]}</button>`).join('')}
+ <footer><button onclick="back()" ${q?'':'disabled'}>→ رجوع</button><button class="next" onclick="q++;render()" ${answers[q]==null?'disabled':''}>${q===39?'شوف النتيجة':q===19?'ابدأ الجزء التاني':'التالي'} ←</button></footer></article>`)
+ window.scrollTo(0,0)
+}
+function choose(a){
+ answers[q]=a
+ document.querySelectorAll('.choice').forEach((b,i)=>{b.classList.toggle('selected',i===a);b.setAttribute('aria-pressed',i===a)})
+ document.querySelector('.next').disabled=false
+}
+function back(){if(q){q--;render()}}
+render()
+</script></html>
