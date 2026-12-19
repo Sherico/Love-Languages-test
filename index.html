@@ -18,6 +18,8 @@ footer{margin-top:24px}footer button{font-size:15px;padding:10px 17px}button:dis
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 h2{margin:4px 0;font-size:26px}.row{margin-top:18px}.row .track{height:14px;margin-top:6px}.grid p{margin:12px 0;color:#eee;font-size:16px}
 @media(max-width:780px){.grid{grid-template-columns:1fr}body{font-size:16px}footer{flex-wrap:wrap}header small{font-size:12px}}
+header{flex-wrap:wrap}header small{margin-inline-start:auto}header a{font-size:14px;color:#d5c4ff;border:1px solid #625773;padding:5px 11px;border-radius:20px;text-decoration:none}
+@media(max-width:400px){header small{order:3;width:100%}}
 </style>
 <main aria-live="polite"></main>
 <script>
@@ -72,6 +74,18 @@ They want to learn to cook a new cuisine.|Find the hard-to-source ingredients fo
 const pairs=['01','23','40','12','34','02','14','30','24','13']
 function language(q,a){return +pairs[q%10][Math.floor(q/10)%2?1-a:a]}
 let q=0,answers=[]
+const key='loveLanguagesSwitchV1'
+function saveProgress(e){
+ if(e.ctrlKey||e.metaKey||e.shiftKey)return
+ try{sessionStorage.setItem(key,JSON.stringify({q,answers}))}catch{}
+}
+try{
+ const state=JSON.parse(sessionStorage.getItem(key))
+ sessionStorage.removeItem(key)
+ if(state && Number.isInteger(state.q)&&state.q>=0&&state.q<=40&&Array.isArray(state.answers)&&state.answers.length>=state.q&&state.answers.length<=40&&state.answers.every(x=>x===0||x===1)){
+ q=state.q;answers=state.answers
+ }
+}catch{}
 const main=document.querySelector('main')
 function card(part){
  let scores=names.map(()=>0)
@@ -87,7 +101,7 @@ function card(part){
 function render(){
  const done=q===40, giving=q>=20
  main.className=done?'results':''
- main.innerHTML=`<header><div><b>♥</b> Love Languages</div><small>${done?'Your results':`Question ${q+1} of 40`}</small></header>`+
+ main.innerHTML=`<header><div><b>♥</b> Love Languages</div><small>${done?'Your results':`Question ${q+1} of 40`}</small><a href="ar/" lang="ar" onclick="saveProgress(event)">بالمصري</a></header>`+
  (done?`<div class="grid">${card(0)}${card(1)}</div><footer><button onclick="back()">← Review answers</button><button class="next" onclick="q=0;answers=[];render()">Start again</button></footer>`:
  `<article><div class="line"><strong>${giving?'Giving':'Receiving'} love</strong><span>Part ${giving?2:1} of 2</span></div>
  <div class="track"><div style="width:${(q+1)*2.5}%"></div></div>
