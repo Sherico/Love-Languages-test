@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Love Languages • Give & Receive</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#292236,transparent 65%),#181818;color:#faf7ff;font:17px/1.5 system-ui,sans-serif;min-height:100svh;display:grid;place-items:center;padding:32px 16px}
+main{width:min(100%,710px);min-width:0}main.results{width:min(100%,1160px)}
+header,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:22px;font-weight:650}header b{color:#cfafff;font-size:24px;vertical-align:middle;margin-right:7px}
+small,footer,span{color:#bbb6c4;font-size:14px;font-weight:400}
+article{background:#212123;border:1px solid #39383d;padding:clamp(19px,4vw,36px);border-radius:22px;box-shadow:0 14px 55px #0002}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.25;letter-spacing:-.7px;margin:28px 0 10px}p{margin:0 0 23px;color:#ccc7d3}
+button{font:inherit;cursor:pointer;color:inherit;border:1px solid #45434c;background:#2b2a2f;border-radius:14px;padding:17px;transition:.15s}
+.choice{display:flex;align-items:center;text-align:left;width:100%;gap:15px;margin-top:12px;min-height:84px}
+i{font:600 14px system-ui;border-radius:50%;background:#39373f;flex:none;width:34px;height:34px;display:grid;place-items:center;color:#d5c4ff}
+button:enabled:hover,.selected{border-color:#aa92fc;background:#352f45}button:focus-visible{outline:3px solid #cbbaff;outline-offset:3px}
+footer{margin-top:24px}footer button{font-size:15px;padding:10px 17px}button:disabled{opacity:.4;cursor:default}
+.next{background:#c4adff;color:#231937;font-weight:650;border-color:transparent}.next:enabled:hover{background:#d7c6ff}
+.track{height:7px;background:#343338;border-radius:20px;margin-top:12px;overflow:hidden}.track div{background:#b49afc;height:100%;border-radius:inherit}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+h2{margin:4px 0;font-size:26px}.row{margin-top:18px}.row .track{height:14px;margin-top:6px}.grid p{margin:12px 0;color:#eee;font-size:16px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}body{font-size:16px}footer{flex-wrap:wrap}header small{font-size:12px}}
+</style>
+<main aria-live="polite"></main>
+<script>
+const names=['Words of Affirmation','Quality Time','Gifts','Acts of Service','Physical Touch']
+const colors=['#9789ef','#32bc96','#f47745','#4e9ff0','#eb6592']
+const descriptions=[
+['You feel appreciated when someone puts what they admire about you into words.','You show love by saying what you notice, admire and appreciate.'],
+['You feel close when someone sets aside time to give you their full attention.','You make room for shared experiences and give the other person your full attention.'],
+['A thoughtful keepsake tells you someone remembered a detail that matters to you.','You pick out little reminders that say “I was thinking of you.”'],
+['You feel cared for when someone notices what needs doing and steps in to help.','You notice what would make someone’s day easier and take care of it.'],
+['You feel connected through welcome gestures like holding hands or sharing a hug.','You express warmth through physical affection you both enjoy.']]
+const situations=`You’ve just finished a tough first week at work.|Hear exactly what your partner thinks you handled well.|Spend a quiet evening talking together with phones put away.
+You’re stuck at home with a cold.|Get a surprise package of your favorite snacks.|Have your partner pick up your prescription.
+You’re about to walk onstage.|Get a reassuring squeeze of the hand.|Hear “You’ve practiced so hard. I believe in you.”
+It’s the anniversary of your first date.|Revisit the place you met and reminisce together.|Unwrap a framed photo from that day.
+You get home after a long bike ride.|Have your partner clean and put away your bike.|Get a gentle shoulder rub.
+You’ve finally finished a painting.|Hear which details your partner loves and why.|Receive a new set of brushes you’d been eyeing.
+You’re watching the sunset on vacation.|Have a long conversation about your dreams for the future.|Feel your partner wrap their arms around you.
+You’re hosting a dinner party for the first time.|Have your partner handle the dishes afterward.|Hear how welcome you made everyone feel.
+Your partner meets you at the airport.|Be greeted with a bunch of your favorite flowers.|Be pulled into a long hug.
+You have a rare free Saturday morning.|Go exploring a neighborhood together.|Have your partner take care of the weekly errands.
+You’ve had a falling-out with a friend.|Have your partner sit and listen while you talk it through.|Hear a reminder of what makes you a good friend.
+You’re moving into a new apartment.|Have your partner assemble your bed before bedtime.|Get a little plant for your new windowsill.
+You’re feeling self-conscious in a new outfit.|Hear a sincere compliment about how you look.|Feel your partner slip their hand into yours.
+It’s your birthday on a tight budget.|Open a handmade scrapbook of favorite memories.|Spend the afternoon on a picnic for two.
+You wake up after a restless night.|Stay curled up together for a few more minutes.|Have your partner make breakfast while you rest.
+You’ve just become a citizen of a new country.|Receive a keepsake engraved with the date.|Hear how proud your partner is of your perseverance.
+You hardly know anyone at a wedding.|Share a slow dance held close.|Slip away for a private chat in the garden.
+You’re preparing for a big exam.|Hear “I’ve seen how much you’ve learned. You’re ready.”|Have your partner organize your study materials.
+You’re missing your childhood home.|Get a comforting hug while you look through old photos.|Receive a box of treats from your hometown.
+You’ve started growing vegetables on your balcony.|Have your partner build supports for the climbing plants.|Spend an hour together planning what to grow next.
+Your partner lands their first big client.|Tell them which strengths helped them win the deal.|Clear your evening to celebrate together over dinner.
+Their laptop breaks during a busy week.|Surprise them with a handy backup drive.|Arrange a repair appointment for them.
+They’re nervous in the dentist’s waiting room.|Offer your hand for them to hold.|Tell them how brave they’ve been about facing their fear.
+You’re planning a surprise for an ordinary Tuesday.|Set up a game night for just the two of you.|Bring home a puzzle by their favorite illustrator.
+They finish a late shift on their feet.|Pack their lunch for the next morning.|Offer a soothing foot rub.
+They’ve been learning a song on guitar.|Point out how much smoother their playing has become.|Give them a personalized guitar pick.
+A storm knocks out the power at home.|Trade stories by candlelight until the lights return.|Snuggle up under a blanket.
+Their family is coming to visit.|Get the guest room ready for them.|Tell them how much you admire the way they care for family.
+You meet them for lunch on a hectic day.|Bring a pastry from the bakery they love.|Greet them with a kiss on the cheek.
+They’re training for their first 5K.|Join them for an easy run at their pace.|Map out a safe route with water stops for them.
+They’re thinking of changing careers.|Set aside the afternoon to explore possibilities together.|Tell them which talents you think will carry over.
+They’ve just adopted a rescue dog.|Take the early morning walk so they can sleep in.|Surprise them with a custom portrait of the dog.
+They apologize after a misunderstanding.|Say “I appreciate how honest you’ve been with me.”|Offer a hug as you make up.
+You want to mark the end of a wonderful road trip.|Give them a souvenir from their favorite stop.|Spend an evening reliving the trip together over photos.
+They come in from shoveling snow.|Warm their cold hands between yours.|Take over clearing the rest of the driveway.
+They’ve finished writing their first short story.|Give them a bound copy with a custom cover.|Tell them which passage stayed with you and why.
+You’re reunited after a week of opposite schedules.|Hold them close for a few quiet minutes.|Take a walk together to catch up on the week.
+They’ve organized a neighborhood fundraiser.|Thank them for the difference they made to the community.|Stay behind to fold tables and sweep the hall.
+They’re having a hard day on the anniversary of a loss.|Sit close and gently stroke their back if they’d like.|Give them a small memento of the person they miss.
+They want to learn to cook a new cuisine.|Find the hard-to-source ingredients for their first recipe.|Spend Sunday learning to make a dish together.`.split('\n').map(s=>s.split('|'))
+const pairs=['01','23','40','12','34','02','14','30','24','13']
+function language(q,a){return +pairs[q%10][Math.floor(q/10)%2?1-a:a]}
+let q=0,answers=[]
+const main=document.querySelector('main')
+function card(part){
+ let scores=names.map(()=>0)
+ for(let j=20*part;j<20*part+20;j++)scores[language(j,answers[j])]++
+ const order=names.map((_,i)=>i).sort((a,b)=>scores[b]-scores[a])
+ const top=order.filter(i=>scores[i]===scores[order[0]])
+ return `<article><span>How you like to ${part?'give':'receive'} love</span>
+ ${top.map(i=>`<h2 style="color:${colors[i]}">${names[i]}</h2>`).join('')}
+ ${top.length>1?'<small>Tied for first</small>':''}
+ <p>${top.length===5?'Your choices were evenly spread across all five languages.':top.map(i=>descriptions[i][part]).join(' ')}</p>
+ ${order.map(i=>`<div class="row"><div class="line">${names[i]}<span>${scores[i]} of 8</span></div><div class="track"><div style="width:${scores[i]*12.5}%;background:${colors[i]}"></div></div></div>`).join('')}</article>`
+}
+function render(){
+ const done=q===40, giving=q>=20
+ main.className=done?'results':''
+ main.innerHTML=`<header><div><b>♥</b> Love Languages</div><small>${done?'Your results':`Question ${q+1} of 40`}</small></header>`+
+ (done?`<div class="grid">${card(0)}${card(1)}</div><footer><button onclick="back()">← Review answers</button><button class="next" onclick="q=0;answers=[];render()">Start again</button></footer>`:
+ `<article><div class="line"><strong>${giving?'Giving':'Receiving'} love</strong><span>Part ${giving?2:1} of 2</span></div>
+ <div class="track"><div style="width:${(q+1)*2.5}%"></div></div>
+ <h1>${situations[q][0]}</h1><p>${giving?'How would you most like to show your love?':'What would make you feel more loved?'}</p>
+ ${[0,1].map(a=>`<button aria-pressed="${answers[q]===a}" class="choice ${answers[q]===a?'selected':''}" onclick="choose(${a})"><i>${a?'B':'A'}</i>${situations[q][a+1]}</button>`).join('')}
+ <footer><button onclick="back()" ${q?'':'disabled'}>← Back</button><button class="next" onclick="q++;render()" ${answers[q]==null?'disabled':''}>${q===39?'See results':q===19?'Start giving section':'Next'} →</button></footer></article>`)
+ window.scrollTo(0,0)
+}
+function choose(a){
+ answers[q]=a
+ document.querySelectorAll('.choice').forEach((b,i)=>{b.classList.toggle('selected',i===a);b.setAttribute('aria-pressed',i===a)})
+ document.querySelector('.next').disabled=false
+}
+function back(){if(q){q--;render()}}
+render()
+</script></html>
